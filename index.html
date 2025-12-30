@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETF Steuer-Rechner</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ETF Steuer-Rechner</h1>
+            <p class="subtitle">Berechnen Sie den Steuervorteil beim Verkauf von ETF-Anteilen vor Jahresende</p>
+        </header>
+
+        <main>
+            <form id="calculatorForm">
+                <!-- Bestandshaltung Sektion -->
+                <section class="form-section">
+                    <h2>Bestand und Kurse</h2>
+                    <div class="form-group">
+                        <label for="shares">Anzahl Anteile</label>
+                        <input 
+                            type="number" 
+                            id="shares" 
+                            name="shares" 
+                            placeholder="z.B. 100" 
+                            step="0.001" 
+                            min="0"
+                            value="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="purchasePrice">aktueller Kaufkurs (EUR)</label>
+                            <input 
+                                type="number" 
+                                id="purchasePrice" 
+                                name="purchasePrice" 
+                                placeholder="z.B. 140,00" 
+                                step="0.001" 
+                                min="0"
+                                value="140.00"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="salePriceInput">aktueller Verkaufskurs (EUR)</label>
+                            <input 
+                                type="number" 
+                                id="salePriceInput" 
+                                name="salePriceInput" 
+                                placeholder="z.B. 152,00" 
+                                step="0.001" 
+                                min="0"
+                                value="152.00"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Tabs für Gewinn-Eingabe -->
+                    <div class="gain-tabs">
+                        <button type="button" class="gain-tab-btn active" data-gain-tab="gain-absolute">
+                            Absolut (EUR)
+                        </button>
+                        <button type="button" class="gain-tab-btn" data-gain-tab="gain-percent">
+                            Prozent (%)
+                        </button>
+                    </div>
+
+                    <!-- Gewinn absolut -->
+                    <div id="gain-absolute" class="gain-method active">
+                        <div class="form-group">
+                            <label for="gainAbsolute">Gewinn (EUR)</label>
+                            <input 
+                                type="number" 
+                                id="gainAbsolute" 
+                                name="gainAbsolute" 
+                                placeholder="z.B. 1.200,00" 
+                                step="0.001" 
+                                min="0"
+                                value="1200.00"
+                            >
+                            <small>Der erwartete Gewinn in Euro</small>
+                        </div>
+                    </div>
+
+                    <!-- Gewinn prozentual -->
+                    <div id="gain-percent" class="gain-method">
+                        <div class="form-group">
+                            <label for="gainPercent">Gewinn (%)</label>
+                            <input 
+                                type="number" 
+                                id="gainPercent" 
+                                name="gainPercent" 
+                                placeholder="z.B. 8,57" 
+                                step="0.001" 
+                                min="0"
+                                value="8.57"
+                            >
+                            <small>Der erwartete Gewinn in Prozent des Kaufpreises</small>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Gebühren Sektion -->
+                <section class="form-section">
+                    <h2>Ordergebühren</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fixedFee">Fixe Gebühr (EUR)</label>
+                            <input 
+                                type="number" 
+                                id="fixedFee" 
+                                name="fixedFee" 
+                                placeholder="z.B. 5,00" 
+                                step="0.001" 
+                                min="0"
+                                value="0.00"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="percentFee">Prozentuale Gebühr (%)</label>
+                            <input 
+                                type="number" 
+                                id="percentFee" 
+                                name="percentFee" 
+                                placeholder="z.B. 0,1" 
+                                step="0.001" 
+                                min="0"
+                                max="100"
+                                value="0.00"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="minFee">Min. Ordergebühr (EUR)</label>
+                            <input 
+                                type="number" 
+                                id="minFee" 
+                                name="minFee" 
+                                placeholder="z.B. 4,95" 
+                                step="0.001" 
+                                min="0"
+                                value="0.00"
+                            >
+                            <small>Leer lassen = deaktiviert</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="maxFee">Max. Ordergebühr (EUR)</label>
+                            <input 
+                                type="number" 
+                                id="maxFee" 
+                                name="maxFee" 
+                                placeholder="z.B. 99,99" 
+                                step="0.001" 
+                                min="0"
+                                value="0.00"
+                            >
+                            <small>Leer lassen = deaktiviert</small>
+                        </div>
+                    </div>
+
+                    <p class="info-text">Gebühren werden für Verkauf und Neukauf berechnet</p>
+                </section>
+
+                <!-- Freibetrag Sektion -->
+                <section class="form-section">
+                    <h2>Kapitalertrags-Freibetrag</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="taxAllowance">Jährlicher Freibetrag (EUR)</label>
+                            <input 
+                                type="number" 
+                                id="taxAllowance" 
+                                name="taxAllowance" 
+                                placeholder="z.B. 1.000,00" 
+                                step="0.001" 
+                                min="0"
+                                value="1000.00"
+                            >
+                            <small>2025: 1.000 EUR (Einzelperson), 2.000 EUR (Verheiratete)</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="usedAllowance">Bereits genutzter Freibetrag (EUR)</label>
+                            <input 
+                                type="number" 
+                                id="usedAllowance" 
+                                name="usedAllowance" 
+                                placeholder="z.B. 0,00" 
+                                step="0.001" 
+                                min="0"
+                                value="0.00"
+                            >
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Steuersatz Sektion -->
+                <section class="form-section">
+                    <h2>Steuersatz</h2>
+                    
+                    <div class="form-group">
+                        <label for="taxRate">Gesamtsteuersatz (%)</label>
+                        <input 
+                            type="number" 
+                            id="taxRate" 
+                            name="taxRate" 
+                            placeholder="z.B. 26,375" 
+                            step="0.001" 
+                            min="0"
+                            max="100"
+                            value="26.375"
+                        >
+                        <small>26% Kapitalertragsteuer + 5,5% Solidaritätszuschlag = 26,375% (ohne Kirchensteuer)</small>
+                    </div>
+                </section>
+
+                <button type="submit" class="btn-calculate">Berechnung durchführen</button>
+            </form>
+
+            <!-- Ergebnisse Sektion -->
+            <section id="results" class="results-section" style="display: none;">
+                <h2>Ergebnis</h2>
+
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h3>Verkaufserlös</h3>
+                        <div class="result-value" id="resultCurrentValue">-</div>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>Einstandswert</h3>
+                        <div class="result-value" id="resultCostBasis">-</div>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>Stille Gewinne</h3>
+                        <div class="result-value" id="resultCapitalGain">-</div>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>Verbleibender Freibetrag</h3>
+                        <div class="result-value" id="resultRemainingAllowance">-</div>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>Gewinne ohne Freibetrag</h3>
+                        <div class="result-value" id="resultTaxableGains">-</div>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>Gebühren (Verkauf + Neukauf)</h3>
+                        <div class="result-value" id="resultTotalFees">-</div>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>Steuervorteil durch Freibetrag</h3>
+                        <div class="result-value highlight" id="resultTaxSavings">-</div>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>Netto-Vorteil nach Gebühren</h3>
+                        <div class="result-value highlight" id="resultNetBenefit">-</div>
+                    </div>
+                </div>
+
+                <div class="result-summary">
+                    <div class="summary-item" id="summaryText"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p class="disclaimer">Hinweis: Dieses Tool dient zu Informationszwecken. Es ersetzt keine professionelle Steuerberatung. Konsultieren Sie einen Steuerberater für verbindliche Aussagen.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
